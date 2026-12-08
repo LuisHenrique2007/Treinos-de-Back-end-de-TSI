@@ -1,7 +1,7 @@
+boi="gado"
 
-def vaca():
-    return [1,2,3]
+def vaca(boi):
+    boi=3
+    print(boi)
 
-boi=vaca()
-print(boi)
-print(2**(0.5))
+vaca(boi)
