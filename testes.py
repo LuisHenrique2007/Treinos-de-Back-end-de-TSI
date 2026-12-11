@@ -5,3 +5,4 @@ def vaca(boi):
     print(boi)
 
 vaca(boi)
+print((2**2)**1/2)

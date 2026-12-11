@@ -22,7 +22,7 @@ def entradaCoordenada(raio):
     print("O segundo número deve ser entre 0º e 359º")
     print("Coloque o primeiro número -x se você quiser que o destino esteja na parte de cima do cilindro e coloque x se quiser que o destino esteja no corpo do cilindro")
     entrada=input("Digite dois números separados por vírgula para ser as coordenadas (x,y) do destino:")
-    if(bool(re.search(r"[^1234567890,]", entrada)) or entrada.count(",")!=1 or entrada[0]=="," or entrada[len(entrada)-1]==","):
+    if(bool(re.search(r"[^-1234567890,]", entrada)) or entrada.count(",")!=1 or entrada[0]=="," or entrada[len(entrada)-1]==","):
         print("Entrada inválida. Escreva números separados por vírgula")
         return(entradaCoordenada(raio))
     entrada=entrada.split(",")
@@ -31,27 +31,44 @@ def entradaCoordenada(raio):
     if(circunferencia<0 or circunferencia>359):
         print("Entrada inválida. Siga as instruções")
         return(entradaCoordenada(raio))
-    elif(electivire>0):
-        if(electivire>altura):
-            return(entradaCoordenada(raio))
-        else:
-            return(electivire,circunferencia)
-    elif(electivire<0):
-        if(electivire<raio):
-            return(entradaCoordenada(raio))
-        else:
-            return(electivire, circunferencia)
-    else:
+    
+    elif(electivire>0 and electivire>=altura):
+        print("Entrada inválida. Siga as instruções")
         return(entradaCoordenada(raio))
+    
+    elif(electivire<0 and electivire<=raio):
+        print("Entrada inválida. Siga as instruções")
+        return(entradaCoordenada(raio))
+    else:
+        return(electivire, circunferencia)
 
 electivire, circunferencia=entradaCoordenada((-1)*raio)
 
-print("Electivire: ",electivire)
-print("circunferência:",circunferencia)
-print("raio:",raio)
-print("altura:",altura)
-print("distancia", distancia)
+if(electivire>0):
+    if(circunferencia<=180):
+        horizontal=(circunferencia/180)*3.14*raio
+    else:
+        horizontal=((360-circunferencia)/180)*3.14*raio
 
+    if(distancia>electivire):
+        vertical=distancia-electivire
+    else:
+        vertical=electivire-distancia
+
+    caminho=(horizontal**2+vertical**2)**(1/2)
+    if(caminho%1>1/2):
+        caminho=caminho//1+1
+    else:
+        caminho=caminho//1
+    print(caminho)
+
+else:
+    caminho=altura-distancia+raio-electivire
+    if(caminho%1>1/2):
+        caminho=caminho//1+1
+    else:
+        caminho=caminho//1
+        print(caminho)
 #Fazer saída: Distância reta entre coordenada [electivire, circunferencia] e [distancia,0]
 
 #Para corpo do cilindro, temos: 2*3,14*raio * altura.
